@@ -1,0 +1,56 @@
+details.technical {
+  border-top: 1px solid #adcaff38;
+  padding: 10px 0 14px;
+}
+.technical summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: #afe1ff;
+  font: 500 16px/1.4 system-ui;
+}
+.technical summary::-webkit-details-marker {
+  display: none;
+}
+.technical summary:after {
+  content: "+";
+  font-size: 22px;
+}
+.technical[open] summary:after {
+  content: "−";
+}
+.technical > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 22px;
+  padding: 14px 0 20px;
+}
+.technical h3 {
+  font: 600 16px/1.35 system-ui;
+  letter-spacing: -0.015em;
+  color: #f6faff;
+  margin: 0;
+}
+#notes .technical p,
+#contextNote .technical p {
+  font: 400 15px/1.55 system-ui;
+  color: #c1cfe2;
+  margin: 8px 0 0;
+  max-width: 65ch;
+}
+.technical img {
+  display: block;
+  max-width: min(100%, 330px);
+  border-radius: 12px;
+}
+.technical a {
+  color: #afe1ff;
+  font-size: 14px;
+}
+.technical nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}

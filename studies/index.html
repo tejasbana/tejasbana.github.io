@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive studies · Tejas Bana</title>
+    <link rel="stylesheet" href="studies.css" />
+    <link rel="stylesheet" href="notes.css" />
+  </head>
+  <body>
+    <header>
+      <strong>✦　Tejas Bana</strong
+      ><select aria-label="Select a project"></select>
+    </header>
+    <main>
+      <article>
+        <small id="meta"></small>
+        <h1></h1>
+        <p id="context"></p>
+        <small class="mock">Simulated demo</small>
+        <div id="credit"></div>
+      </article>
+      <section>
+        <div id="visual"></div>
+        <div class="controls">
+          <div class="top">
+            <label for="amount"></label><output for="amount"></output>
+          </div>
+          <input id="amount" type="range" />
+          <div id="options"></div>
+          <p id="feedback" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+    <div id="notes"></div>
+    <footer><small>Simulated data</small><button id="next"></button></footer>
+    <script src="notes.js"></script>
+    <script src="studies.js"></script>
+  </body>
+</html>

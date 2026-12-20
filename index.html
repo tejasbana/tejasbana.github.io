@@ -1,216 +1,134 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
-    <title>Tejas Bana</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Tejas Bana builds AI agents for scientific R&D. Explore interactive projects in scientific search, computer vision and generative design."
+    />
+    <title>Tejas Bana · Machine learning engineer</title>
+    <link rel="icon" href="img/favicon.ico" />
+    <link rel="stylesheet" href="site.css" />
 
-    <link rel="stylesheet" href="stylesheets/styles.css">
-    <link rel="stylesheet" href="stylesheets/github-light.css">
-    <link rel="stylesheet" href="stylesheets/main.css">
-    <link rel="icon" type="image/png" href="./img/favicon.ico"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-    <!--[if lt IE 9]>
-    <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
+    <link rel="stylesheet" href="sky.css" />
+    <link rel="stylesheet" href="studies/notes.css" />
   </head>
   <body>
-    <header class="site-header">
-      <nav class="site-nav">
-        <ul>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
-    <main>
-      <div class="wrapper">
-        <section id="about">
-          <h1>Tejas Bana</h1>
-          <img src="./img/photo.jpeg" style=" border-radius: 10%; width:170px;" alt="Avatar">
-          <p>
-            I am a Machine Learning Engineer at Albert Invent, where I build reliable, scalable, and real-time agentic AI systems to accelerate scientific R&D. My work focuses on creating LLM agents through multi-agent architectures, relational Retrieval-Augmented Generation (RAG), and prompting techniques.
-          </p>
-          <p>
-            Apart from my current work, I am interested in representation learning and diffusion models. My background includes a Master's from Carnegie Mellon University and a portfolio of projects spanning generative models, computer vision, and privacy-preserving ML.
-          </p>
-        </section>
-
-        <hr>
-
-        <section id="experience">
-          <h2>LLM Agents & Applied AI</h2>
-          <div class="project-grid">
-            <div class="card" id="featured-experience">
-              <div class="featured-experience-left">
-                <h3>Agentic Systems for Scientific R&D</h3>
-                <div class="progression-bar">
-                  <span>Data Science Research Intern</span>
-                  <span>Machine Learning Engineer I</span>
-                  <span>Machine Learning Engineer II</span>
-                </div>
-                <div class="tags">
-                  <span class="tag">LLM Agents</span>
-                  <span class="tag">Multi-Agent Systems</span>
-                  <span class="tag">RAG</span>
-                  <span class="tag">Search & Recommendation</span>
-                  <span class="tag">LangGraph</span>
-                </div>
-              </div>
-              <div class="featured-experience-right">
-                <p>Leading the development of two core agentic systems:</p>
-                <ul style="padding-left: 20px; margin-top: 0; flex-grow: 1;">
-                    <li><b>LLM Discovery:</b> Created a chat-based search and recommendation engine for chemical formulations, scaling to millions of data points, improving data accessibility for scientists. Reduced typical search time from months to just 5 seconds.</li>
-                    <li><b>Agentic Interface:</b> Built a production agent to simplify a complex UI, usings LLMs to translate natural language queries into concrete UI actions and data retrieval. Achieved 91% reliability, significantly simplifying the user experience and reducing onboarding time.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <hr>
-        
-        <section id="projects">
-          <h2>Generative Models & Representation Learning</h2>
-          <div class="project-grid">
-            <div class="card">
-              <h3>GANs for Architectural Floorplan Generation</h3>
-              <p><em>ML Intern at Uniworks Designs</em></p>
-              <div class="tags"><span class="tag">GANs</span><span class="tag">Pix2Pix</span><span class="tag">GCP</span><span class="tag">Flask</span></div>
-              <p>Automated the generation of apartment floorplans and furniture layouts using a two-stage GAN pipeline (House-GAN and ArchiGAN). Deployed the model as a service on GCP, reducing initial design time for architects by up to 25%.</p>
-            </div>
-            <div class="card">
-              <h3>Generative Camouflage for the Indian Army</h3>
-              <p><em>R&D ML Intern at College of Military Engineering</em></p>
-              <div class="tags"><span class="tag">Computer Vision</span><span class="tag">Generative Models</span><span class="tag">Mask R-CNN</span><span class="tag">K-Means</span></div>
-              <p>Developed software to generate pixelated, terrain-specific camouflage patterns. The system uses satellite imagery, segments terrain features with Mask R-CNN, and applies a generative algorithm to create 5K resolution patterns in under 60 seconds, significantly reducing vehicle visibility. Received "Best Intern" award for this work.</p>
-              <!-- Tip: Add an image of the generated camouflage here! -->
-            </div>
-            <div class="card">
-              <h3>Learning-Based Image Synthesis (16-726)</h3>
-              <p><em>Carnegie Mellon University</em></p>
-              <div class="tags"><span class="tag">GANs</span><span class="tag">Neural Style Transfer</span><span class="tag">Computer Vision</span></div>
-              <p>A deep dive into generative vision through hands-on projects:</p>
-              <ul class="docs-list">
-                  <li><a class="docs" href="https://www.andrew.cmu.edu/course/16-726-sp23/projects/tbana/project/">GANs to Understand the Brain</a></li>
-                  <li><a class="docs" href="https://www.andrew.cmu.edu/course/16-726-sp23/projects/tbana/proj5/">GAN Photo Editing</a></li>
-                  <li><a class="docs" href="https://www.andrew.cmu.edu/course/16-726-sp23/projects/tbana/proj4/">Neural Style Transfer</a></li>
-                  <li><a class="docs" href="https://www.andrew.cmu.edu/course/16-726-sp23/projects/tbana/proj3/">When Cats Meet GANs</a></li>
-                  <li><a class="docs" href="https://www.andrew.cmu.edu/course/16-726-sp23/projects/tbana/proj2/">Gradient Domain Fusion</a></li>
-                  <li><a class="docs" href="https://www.andrew.cmu.edu/course/16-726-sp23/projects/tbana/proj1/">Colorizing Photo Collections</a></li>
-              </ul>
-            </div>
-            <div class="card">
-              <h3>Generative Vision Seminar (16-895)</h3>
-              <p><em>Carnegie Mellon University</em></p>
-              <div class="tags"><span class="tag">Diffusion Models</span><span class="tag">Generative Models</span><span class="tag">Seminar</span></div>
-              <p>A seminar course exploring the nuances of modern generative models, from understanding their success to critiquing their capabilities for future research. Covered topics like Diffusion Models, VAEs, and Flow-based models.</p>
-              <a class="docs" href="https://sites.google.com/andrew.cmu.edu/16-895-generative-vision/home">Course Page</a>
-            </div>
-            <div class="card">
-              <h3>Siamese Networks for Fashion Similarity</h3>
-              <p><em>R&D ML Intern at IIT Bombay</em></p>
-              <div class="tags"><span class="tag">Representation Learning</span><span class="tag">PyTorch</span><span class="tag">Siamese Networks</span><span class="tag">Triplet Loss</span></div>
-              <p>Built a deep learning system to find visually similar clothing items from a massive dataset. Implemented a Siamese network with triplet loss and multi-class negative sampling to learn powerful image representations. Used Annoy for efficient, real-time nearest-neighbor search.</p>
-            </div>
-          </div>
-        </section>
-
-        <hr>
-        
-        <section id="publications">
-          <h2>Publications</h2>
-          <ul>
-            <li>
-              <p>
-              <span class="paper">Robust Recovery of Adversarial Samples</span><br>
-              <span class="authors">Tejas Bana, Jatan Loya, Siddhant Kulkarni</span><br>
-              <span class="conf">ICML-2021 Workshop on AML</span><br>
-              <a class="docs" href="https://openreview.net/forum?id=_SITAlL8bUh">Paper</a>
-              </p>
-              </li>
-              <li>
-            <span class="paper">Privacy-Preserving Keystroke Analysis using Fully Homomorphic Encryption & Differential Privacy</span><br>
-            <span class="authors">Jatan Loya, Tejas Bana</span><br>
-            <span class="conf">International Conference on Cyberworlds (CW 2021)</span><br>
-            <a class="docs" href="https://ieeexplore.ieee.org/document/9599353">Paper</a>
-            </li> 
-            
-            <li>
-            <p>
-            <span class="paper">Vit - Inception - GAN for Image Colourizing</span><br>
-            <span class="authors">Tejas Bana, Jatan Loya, Siddhant Kulkarni</span><br>
-            <span class="conf">The Conference on Machine Learning, Optimization and Data science (LOD)</span><br>
-            <a class="docs" href="https://arxiv.org/pdf/2106.06321.pdf">Paper</a>
-            </p>
-            </li>       
-          </ul>
-        </section>
-
-        <hr>
-
-        <section id="coursework">
-          <h2>Relevant Coursework</h2>
-          <div class="course-list">
-            <ul>
-              <li><b>On-Device Machine Learning (11-767):</b> Built efficient ML systems via quantization, pruning, and neural architecture search.</li>
-              <li><b>Large Language Models (11-667):</b> Studied methods and applications of modern LLMs.</li>
-              <li><b>Advanced NLP (11-711):</b> Audited course covering advanced topics in Natural Language Processing.</li>
-              <li><b>Neural Signal Processing (18-698):</b> Learned neural decoding, firing rate estimation, and spike sorting.</li>
-              <li><b>Computational Models of Neural Systems (15-883):</b> Explored computational approaches to understanding neural function.</li>
-              <li><b>Introduction to Machine Learning (18-661):</b> Core principles and algorithms of machine learning.</li>
-            </ul>
-          </div>
-        </section>
+    <script>
+      const prefs = new URLSearchParams(location.search),
+        dawn = prefs.get("sky") !== "night",
+        endName = prefs.get("name") === "end";
+      document.body.classList.toggle("dawn", dawn);
+      document.body.classList.toggle("endname", endName);
+    </script>
+    <div id="journey">
+      <div id="atmosphere" aria-hidden="true">
+        <div class="dust"></div>
+        <canvas id="space"></canvas>
+        <div id="clouds"></div>
       </div>
-    </main>
-    <footer id="contact">
-        <div class="contact-info">
-            <h3>Contact</h3>
-            <a>tejasbana [at] gmail</a>
+      <header>
+        <nav>
+          <a href="#" class="logo"
+            ><svg viewBox="0 0 40 40" width="35" aria-hidden="true">
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="21"
+                ry="9"
+                transform="rotate(-40 20 20)"
+                fill="none"
+                stroke="currentColor"
+              />
+              <path
+                fill="currentColor"
+                d="M20 0Q21 19 37 20Q21 21 20 40Q19 21 3 20Q19 19 20 0"
+              /></svg
+            ><span class="brandname">Tejas Bana</span></a
+          ><button onclick="indexView()">Projects</button
+          ><button onclick="visit(12)">Lab</button><a href="#about">About</a
+          ><a
+            class="pill"
+            title="Download 2025 résumé"
+            href="Tejas-Bana-2025.pdf"
+            download
+            >Résumé ↓</a
+          >
+        </nav>
+      </header>
+      <main id="atlas">
+        <div id="river">
+          <div class="copy"></div>
+          <div id="trail" aria-label="Project timeline, most recent first">
+            <svg id="route" aria-hidden="true"></svg>
+          </div>
         </div>
-        <div class="social-links">
-            <a href="https://drive.google.com/file/d/1L04yKcMR0MvIzM1EP8r2UMUtnByIMGrU/view?usp=sharing" target="_blank">
-                <svg fill="#212529" width="24px" height="24px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 7h-5V2a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM4 3h10v4a1 1 0 0 0 1 1h4v14H4V3zm11-1.414L18.586 5H15V1.586zM8 12h8v2H8zm0 4h8v2H8z"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/tejas-bana-a53555166/" target="_blank">
-                <svg fill="#212529" width="24px" height="24px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
-            </a>
-            <a href="https://github.com/tejasbana" target="_blank">
-                <svg fill="#212529" width="24px" height="24px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 1.5c5.79 0 10.5 4.71 10.5 10.5s-4.71 10.5-10.5 10.5-10.5-4.71-10.5-10.5 4.71-10.5 10.5-10.5zm0 3.18c-3.4 0-6.16 2.76-6.16 6.16 0 2.72 1.76 5.02 4.21 5.84.31.06.42-.13.42-.3v-1.04c-1.71.37-2.07-1.1-2.07-1.1-.28-.71-.68-1.04-.68-1.04-.55-.38.04-.37.04-.37.6.04.92.62.92.62.54.92 1.42.66 1.77.5.05-.39.21-.66.38-.81-1.35-.15-2.77-1-2.77-2.98 0-.66.24-1.2.62-1.62-.06-.15-.27-.77.06-1.6 0 0 .51-.16 1.67.62.49-.14.99-.2 1.5-.2.51 0 1.01.07 1.5.2 1.16-.78 1.67-.62 1.67-.62.33.83.12 1.45.06 1.6.39.42.62.96.62 1.62 0 1.98-1.42 2.83-2.77 2.98.22.19.42.55.42 1.1v1.64c0 .17.11.36.42.3.9-.27 1.69-.73 2.29-1.32.6-.59 1-1.32 1.18-2.12.18-.8-.04-1.6-.52-2.32-.48-.71-1.2-1.24-2.05-1.55-.85-.3-1.78-.32-2.65-.05-.87.27-1.65.8-2.26 1.5-.61.7-.98 1.55-1.08 2.45-.09.9.1 1.8.56 2.6.46.8.92 1.3 1.3 1.3.1 0 .19-.03.28-.08s.16-.12.23-.2c.07-.08.12-.17.17-.28s.08-.22.09-.34c.02-.12.01-.24-.01-.37s-.07-.25-.13-.36c-.06-.11-.14-.22-.24-.3s-.2-.16-.32-.23c-.12-.07-.26-.11-.4-.14-.14-.03-.29-.04-.44-.02-.15.01-.29.05-.43.1-.14.05-.27.12-.39.21s-.22.2-.31.32c-.09.12-.16.26-.22.41s-.09.3-.11.46c-.02.16-.02.32.01.48.03.16.08.32.15.47.07.15.16.29.27.42s.23.25.36.35c.13.1.28.18.44.25.16.07.33.12.5.15.17.03.35.05.52.05.18 0 .35-.02.52-.05.17-.03.33-.08.49-.15.16-.07.3-.15.44-.25.14-.1.27-.22.38-.35.11-.13.21-.27.28-.42.07-.15.12-.31.15-.47.02-.16.02-.32-.01-.48s-.05-.31-.1-.46c-.04-.15-.1-.29-.18-.41-.08-.12-.17-.23-.28-.32s-.22-.16-.35-.21c-.13-.05-.27-.09-.41-.1s-.28-.02-.43.02z"/></svg>
-            </a>
-            <a href="https://www.hackerrank.com/profile/tejasbana" target="_blank">
-                <svg fill="#212529" width="24px" height="24px" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M31.993 14.453l-9.54-9.54a1.5 1.5 0 0 0-2.12 0l-1.413 1.414a1.5 1.5 0 0 0 0 2.12l5.88 5.88-5.88 5.88a1.5 1.5 0 0 0 0 2.12l1.414 1.414a1.5 1.5 0 0 0 2.12 0l9.54-9.54a1.5 1.5 0 0 0 0-2.12zM.007 14.453l9.54-9.54a1.5 1.5 0 0 1 2.12 0l1.414 1.414a1.5 1.5 0 0 1 0 2.12L7.2 14.327l5.88 5.88a1.5 1.5 0 0 1 0 2.12l-1.414 1.414a1.5 1.5 0 0 1-2.12 0L.007 16.573a1.5 1.5 0 0 1 0-2.12z"/></svg>
-            </a>
-            <a href="https://leetcode.com/u/tejas_bana/" target="_blank">
-                <svg fill="#212529" width="24px" height="24px" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M31.993 14.453l-9.54-9.54a1.5 1.5 0 0 0-2.12 0l-1.413 1.414a1.5 1.5 0 0 0 0 2.12l5.88 5.88-5.88 5.88a1.5 1.5 0 0 0 0 2.12l1.414 1.414a1.5 1.5 0 0 0 2.12 0l9.54-9.54a1.5 1.5 0 0 0 0-2.12zM.007 14.453l9.54-9.54a1.5 1.5 0 0 1 2.12 0l1.414 1.414a1.5 1.5 0 0 1 0 2.12L7.2 14.327l5.88 5.88a1.5 1.5 0 0 1 0 2.12l-1.414 1.414a1.5 1.5 0 0 1-2.12 0L.007 16.573a1.5 1.5 0 0 1 0-2.12z"/></svg>
-            </a>
+        <footer id="about">
+          <div>
+            <h2 id="signature">Tejas Bana</h2>
+            <p>
+              I’m a machine learning engineer at Albert Invent. I earned my master’s in electrical and computer engineering at Carnegie Mellon University.
+            </p>
+          </div>
+          <div class="actions">
+            <a href="mailto:tejasbana@gmail.com">Get in touch ↗</a
+            ><a href="https://github.com/tejasbana">GitHub ↗</a
+            ><a href="https://www.linkedin.com/in/tejas-bana-a53555166/"
+              >LinkedIn ↗</a
+            ><a download href="Tejas-Bana-2025.pdf">Résumé · 2025 ↓</a>
+          </div>
+        </footer>
+      </main>
+      <button id="tour">▷　Play journey</button
+      ><button
+        id="motion"
+        aria-label="Pause sky animation"
+        title="Pause sky animation"
+      >
+        Ⅱ
+      </button>
+    </div>
+    <dialog id="viewer" aria-label="Project explorer">
+      <div class="chrome">
+        <button onclick="indexView()">Project index</button
+        ><button onclick="viewer.close()" aria-label="Close">Close ×</button>
+      </div>
+      <div id="info"></div>
+      <section id="work">
+        <div class="bar">
+          <small>Interactive projects</small
+          ><span class="dim" id="progress"></span>
         </div>
-    </footer>
-    <script src="javascripts/scale.fix.js"></script>
-    <script>
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
-    <script>
-      window.addEventListener('scroll', function() {
-        const header = document.querySelector('.site-header');
-        if (window.scrollY > 50) {
-          header.classList.add('scrolled');
-        } else {
-          header.classList.remove('scrolled');
-        }
-      });
-    </script>
+        <div class="tabs" id="tabs" aria-label="Interactive projects"></div>
+        <div id="story"></div>
+        <div id="play"></div>
+        <div id="contextNote"></div>
+        <div class="bar tail">
+          <span class="dim">Simulated data</span><button id="next"></button>
+        </div>
+      </section>
+    </dialog>
+    <details id="compare" hidden>
+      <summary>Compare views</summary>
+      <div>
+        <label
+          >Opening sky<select id="skypick">
+            <option value="night">Stars first</option>
+            <option value="day">Clouds first</option>
+          </select></label
+        >
+        <label
+          >Name<select id="namepick">
+            <option value="top">At the top</option>
+            <option value="end">At the end</option>
+          </select></label
+        >
+        <a href="./">Exit comparison</a>
+      </div>
+    </details>
+    <script src="studies/notes.js"></script>
+    <script src="site.js"></script>
+    <script src="sky.js"></script>
   </body>
 </html>
-
