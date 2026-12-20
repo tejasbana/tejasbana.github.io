@@ -261,7 +261,7 @@ nav .pill {
 }
 .sun:hover .flare,
 .sun:focus-visible .flare {
-  transform: scale(1.45);
+  transform: scale(1.1);
 }
 .sun:hover {
   color: white;
@@ -770,10 +770,10 @@ nav {
 }
 @keyframes pass {
   from {
-    stroke-dashoffset: 0;
+    stroke-dashoffset: var(--lag, 0);
   }
   to {
-    stroke-dashoffset: -100;
+    stroke-dashoffset: calc(var(--lag, 0px) - 100px);
   }
 }
 .year {
@@ -1067,16 +1067,6 @@ nav {
   }
 }
 
-#trail #n22 .flare:before {
-  width: 15px;
-  height: 15px;
-  background: white;
-  box-shadow:
-    0 0 0 6px #9cdcff35,
-    0 0 0 7px #a4dfff99,
-    0 0 17px 8px #71d3ff,
-    0 0 48px 13px #49a6ff88;
-}
 #trail #n22 b {
   color: #c4f3ff;
   font-weight: 600;
@@ -1198,13 +1188,6 @@ nav {
 .dawn nav a:hover,
 .dawn nav button:hover {
   color: #000;
-}
-.dawn #trail #n22 .flare:before {
-  background: #103864;
-  box-shadow:
-    0 0 0 6px #ffffff88,
-    0 0 0 7px #26598987,
-    0 0 25px white;
 }
 .dawn #river .daycopy:before {
   opacity: 0.24;
@@ -1328,3 +1311,52 @@ nav {
 }
 #trail #n17 b {max-width: 10em;text-wrap:balance}
 @media(max-width:800px){#trail #n17 b {max-width: min(27vw, 92px);}}
+
+.university {display:inline-block;max-width:100%;text-wrap:balance}
+#about p {text-wrap:balance}
+#journey .dust {opacity:.29}
+#journey #clouds {opacity:.76}
+#trail .sun {text-shadow:0 1px 2px #07142b}
+#trail .lightstar, #trail .lightstar .sub, #trail .year.bright {text-shadow:none}
+#trail .sun:not(.lightstar) .flare:before {
+  box-shadow:0 0 5px 1px white,0 0 12px 4px #83c8ffbb,0 0 24px 8px #5094ff44;
+}
+#trail .lightstar .flare:before {
+  box-shadow:0 0 0 3px #fff9,0 0 8px 3px #fffc;
+}
+
+#trail.tracking .edge:not(.linked) {opacity:.43}
+#trail .linked path:first-child {stroke-width:2;opacity:1}
+#trail .edge {transition:opacity .16s ease}
+@media(prefers-reduced-motion:reduce){#trail .edge {transition:none}}
+
+/* Optional daylight treatment. The night sky retains its existing stars. */
+#trail.sunlight.classic-sun .lightstar .flare:before {
+  background: radial-gradient(circle, #fffef0 12%, #ffeb92 60%, #ffcd5b);
+  box-shadow: 0 0 0 1px #fffde4, 0 0 0 2px #d0963345,
+    0 0 6px 3px #ffea9eaa, 0 0 14px 6px #fff8c870;
+}
+#trail.sunlight .lightstar .flare:after {
+  width: 34px;
+  height: 34px;
+  animation: none;
+}
+#trail.sunlight.classic-sun .lightstar .flare:after {
+  background: repeating-conic-gradient(from -2deg, #fffced 0deg 5deg, transparent 6deg 30deg);
+  mask-image: radial-gradient(circle, transparent 31%, black 37%, #0008 52%, transparent 68%);
+  opacity: .95;
+  animation: none;
+}
+#trail.sunlight:not(.classic-sun) .lightstar .flare:before {
+  background: radial-gradient(circle at 40% 35%, #fffef2 8%, #fff3a8 39%, #ffcc59 78%, #edaa39);
+  box-shadow:
+    inset 0 0 0 .7px #fffde1,
+    0 0 0 1px #daa048b0,
+    0 0 5px 2px #ffe295aa,
+    0 0 12px 5px #fff7c766;
+}
+#trail.sunlight:not(.classic-sun) .lightstar .flare:after {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-17 -17 34 34'%3E%3Cg fill='%23fffdf0'%3E%3Cpath id='ray' d='M0 -16 Q.4 -11 1 -9 Q0 -7 -1 -9 Q-.4 -11 0 -16 M8.9 -8.9 L7 -5.6 Q5 -5 5.6 -7 Z'/%3E%3Cuse href='%23ray' transform='rotate(90)'/%3E%3Cuse href='%23ray' transform='rotate(180)'/%3E%3Cuse href='%23ray' transform='rotate(270)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: .96;
+  rotate: 0deg;
+}

@@ -208,7 +208,7 @@ const layers = [
   [84, 45, 81, 0.93],
 ];
 layers.forEach(([y, x, w, o], i) => {
-  let t = 13 + rand() * 14;
+  let t = 21 + rand() * 17;
   clouds.insertAdjacentHTML(
     "beforeend",
     '<div class="vapor" style="--x:' +
@@ -239,10 +239,10 @@ function dust() {
   ctx.scale(ratio, ratio);
   const top = sky.getBoundingClientRect().top;
   const quiet = [
-    ...document.querySelectorAll(".copy, .era, .sun b, .sun .sub, header"),
+    ...document.querySelectorAll(".copy, .era, .sun b, .sun .sub, header, #about"),
   ].map((el) => el.getBoundingClientRect());
   seed = 318;
-  for (let i = 0; i < (w * h) / 610; i++) {
+  for (let i = 0; i < (w * h) / 1240; i++) {
     let x = rand() * w,
       y = rand() * h,
       k = rand() ** 5,
@@ -262,7 +262,7 @@ function dust() {
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
-    if (k > 0.95) {
+    if (k > 0.99) {
       let g = ctx.createRadialGradient(x, y, 0, x, y, 6);
       g.addColorStop(0, "#a2d3ff85");
       g.addColorStop(1, "#a2d3ff00");
@@ -272,6 +272,10 @@ function dust() {
   }
 }
 const route = $("#route");
+const lightFlow = prefs.get("flow") !== "slow";
+const sunlight = dawn && prefs.get("sun") !== "0";
+trail.classList.toggle("classic-sun", prefs.get("sun") === "classic");
+trail.classList.toggle("sunlight", sunlight);
 function drawRoute() {
   let r = trail.getBoundingClientRect(),
     unit = r.height / 14;
@@ -296,8 +300,7 @@ function drawRoute() {
   for (let [id, x, t, name, sub, next] of nodes)
     for (let j of next) {
       let [a, b] = stars[id],
-        [c, d] = stars[j],
-        dest = nodes.find((n) => n[0] === j)[2];
+        [c, d] = stars[j];
       let color = (dawn ? t < 7 : t >= 7) ? "#144f84" : "#bcddff";
       let path =
         "M" +
@@ -316,20 +319,28 @@ function drawRoute() {
         c +
         " " +
         d;
-      paths +=
-        '<path d="' +
-        path +
-        '" stroke="' +
-        color +
-        '" opacity=".53" stroke-width="1.35" fill="none"/><path d="' +
-        path +
-        '" stroke="' +
-        ((dawn ? t < 7 : t >= 7) ? "#033565" : "white") +
-        '" stroke-width="2.5" pathLength="100" fill="none" class="pulse" style="--duration:' +
-        (dest - t) * 2.3 +
-        "s;--offset:" +
-        (t * 2.3 - 36) +
-        's"/>';
+      // Base travel time on screen distance, including nearly horizontal links.
+      const distance = Math.hypot(c - a, d - b);
+      const seconds = Math.max(3.6, Math.min(7, distance / 55));
+      const phase = ((id * 0.618 + j * 0.382) % 1) * seconds;
+      const day = dawn ? t < 7 : t >= 7;
+      if (sunlight && day) color = "#48789b";
+      const ink = day ? "#033565" : "white";
+      const pulse = (stroke, width, length, lag, opacity) =>
+        `<path class="pulse" d="${path}" fill="none" stroke="${stroke}" stroke-width="${width}" pathLength="100" style="stroke-dasharray:${length} ${100-length};--lag:${lag}px;opacity:${opacity}"/>`;
+      const current = sunlight && day
+        ? pulse("#fff8cc", 3.6, 18, 17, .27) +
+          pulse("#fff1ac", 2.4, 11, 10, .65) +
+          pulse("#fffef1", 1.8, 7, 6, 1) +
+          pulse("#ffffff", 3.2, .6, 0, 1)
+        : lightFlow
+        ? pulse(ink, 2, 10, 9, .26) +
+          pulse(ink, 2.4, 5, 4, .52) +
+          pulse(day ? "#e5faff" : "#97d9ff", 7, .4, 0, .34) +
+          pulse(day ? "#125692" : "#ffffff", 3.5, .5, 0, 1)
+        : pulse(ink, 2.5, 4, 0, .9);
+      paths += `<g class="edge" data-from="n${id}" data-to="n${j}" style="--duration:${seconds}s;--offset:-${phase}s">
+        <path d="${path}" stroke="${color}" opacity=".53" stroke-width="1.35" fill="none"/>${current}</g>`;
     }
   route.innerHTML =
     '<defs><mask id="labelspace"><rect width="100%" height="100%" fill="white"/>' +
@@ -338,6 +349,19 @@ function drawRoute() {
     paths +
     "</g>";
   dust();
+  highlightRoute();
+}
+function highlightRoute() {
+  const active = trail.querySelector(".sun:focus-visible") ||
+    (matchMedia("(hover: hover)").matches && trail.querySelector(".sun:hover"));
+  trail.classList.toggle("tracking", !!active);
+  for(const edge of route.querySelectorAll(".edge")) {
+    edge.classList.toggle("linked", !!active && (active.id === edge.dataset.from || active.id === edge.dataset.to));
+  }
+}
+for (const star of trail.querySelectorAll(".sun")) {
+  for (const event of ["pointerenter", "pointerleave", "focus", "blur"])
+    star.addEventListener(event, () => requestAnimationFrame(highlightRoute));
 }
 new ResizeObserver(drawRoute).observe(trail);
 drawRoute();
@@ -350,7 +374,7 @@ const pages = [
     13,
   ],
   [
-    "2023 – 24　 /　 Carnegie Mellon University",
+    "2023 – 24　 /　 <span class='university'>Carnegie Mellon University</span>",
     "How do we <em>see?</em>",
     "Can an image predict a brain response? Can that response help reconstruct the image? I explored both directions.",
     "Explore fMRI → image",
@@ -429,8 +453,8 @@ document.addEventListener("pointermove", (e) => {
   let x = e.clientX / innerWidth - 0.5,
     y = e.clientY / innerHeight - 0.5;
   for (let [i, el] of [...clouds.children].entries()) {
-    el.style.setProperty("--mx", x * (i % 2 ? 90 : -90) + "px");
-    el.style.setProperty("--my", y * (i % 3 ? 36 : -42) + "px");
+    el.style.setProperty("--mx", x * (i % 2 ? 38 : -38) + "px");
+    el.style.setProperty("--my", y * (i % 3 ? 18 : -21) + "px");
   }
 });
 
