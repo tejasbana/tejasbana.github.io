@@ -334,8 +334,10 @@ nav .pill {
   margin: 13px 0;
 }
 #about p {
-  font-size: 16px;
-  max-width: 54ch;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
+  max-width: 48ch;
+  text-wrap: balance;
 }
 #about a:hover {
   text-decoration: underline;
@@ -1267,9 +1269,6 @@ nav {
 #about .actions a:first-child:hover {
   border-color: transparent;
 }
-#about p {
-  max-width: 52ch;
-}
 @media (max-width: 650px) {
   #about .actions {
     display: grid;
@@ -1313,7 +1312,6 @@ nav {
 @media(max-width:800px){#trail #n17 b {max-width: min(27vw, 92px);}}
 
 .university {display:inline-block;max-width:100%;text-wrap:balance}
-#about p {text-wrap:balance}
 #journey .dust {opacity:.29}
 #journey #clouds {opacity:.76}
 #trail .sun {text-shadow:0 1px 2px #07142b}
